@@ -45,7 +45,7 @@ const CONTENT = {
     title: `About this checklist`,
     paper: `This checklist comes from the paper`,
     paperTitle: `A Framework and Checklist for Validity Threats in Foundation Model Research`,
-    paperUrl: ``,
+    paperUrl: `https://openreview.net/forum?id=VE3BBfjTFa`,
     venue: `ICLR 2027`,
     authorsLead: `The paper and the checklist are by`,
     authors: [

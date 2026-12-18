@@ -26,6 +26,14 @@
   .top .brand { font-weight: 600; color: var(--fg); }
   .top .right { display: flex; gap: 14px; align-items: baseline; white-space: nowrap; }
   .top button.link, .top a.link { background: none; border: 0; padding: 0; font-size: .9rem; color: var(--muted); text-decoration: underline; cursor: pointer; }
+  /* Narrow screens: the title on its own line, the links below it on the right. */
+  @media (max-width: 560px) {
+    .app { padding-top: 14px; }
+    .top { flex-wrap: wrap; row-gap: 4px; }
+    .top .brand { flex-basis: 100%; }
+    .top .right { margin-left: auto; }
+    .bar { margin-bottom: 18px; }
+  }
   .screen button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
   .bar { height: 4px; background: var(--line); border-radius: 2px; margin: 8px 0 24px; overflow: hidden; }
   .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .25s; }
@@ -69,6 +77,9 @@
   /* The small print below the navigation: the paper and its authors. */
   .foot { font-size: .85rem; line-height: 1.45; color: var(--muted); padding: 14px 0 22px; }
   .foot a { color: inherit; }
+  /* The about page (?about): paragraphs, then the authors as a list. */
+  .aboutpage p { margin: 12px 0; }
+  .aboutpage ul { margin: 6px 0 12px; padding-left: 22px; }
   button { font: inherit; font-size: .95rem; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line);
            background: var(--soft); color: var(--fg); cursor: pointer; }
   button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -102,7 +113,9 @@
   .vc.Yes { color: var(--vc-yes); } .vc.Partly { color: var(--vc-partly); } .vc.No { color: var(--vc-no); } .vc.NA { color: var(--vc-na); }
   .vc.used { color: var(--vc-used); } .vc.unused { color: var(--vc-unused); } .vc.none { color: var(--muted); font-weight: 400; }
   .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .nav .mid { flex: 1; text-align: center; color: var(--muted); font-size: .92rem; }
   .msg { color: var(--muted); font-size: .92rem; min-height: 1.4em; }
+  .nav .msg { display: inline; min-height: 0; }
   .term { text-decoration: underline dotted; text-decoration-color: var(--accent); text-underline-offset: 3px; cursor: help; }
   #tip { position: absolute; z-index: 10; background: var(--fg); color: var(--bg); padding: 8px 10px; border-radius: 8px;
          font-size: .9rem; line-height: 1.4; box-shadow: 0 4px 16px rgba(0,0,0,.25); pointer-events: none; }
@@ -112,12 +125,12 @@
 </head>
 <body>
 <div class="app">
-  <div class="top"><span class="brand">A Checklist for Foundation Model Research</span><span class="right"><span id="progress-label"></span><a class="link" href="?glossary" target="_blank" rel="noopener" title="All terms of the checklist, in a new tab">Glossary</a><button type="button" class="link" id="reset-top" title="Clear all answers and start on page 1">Start over</button></span></div>
+  <div class="top"><span class="brand">A Checklist for Foundation Model Research</span><span class="right"><a class="link" href="?glossary" target="_blank" rel="noopener" title="All terms of the checklist, in a new tab">Glossary</a><a class="link" href="?about" target="_blank" rel="noopener" title="The paper behind the checklist, its authors, and the source">About</a><button type="button" class="link" id="reset-top" title="Clear all answers and start on page 1">Start over</button></span></div>
   <div class="bar"><div id="progress-bar"></div></div>
   <div class="screen" id="screen"></div>
   <div class="nav">
     <button type="button" id="back">Back</button>
-    <span class="msg" id="msg"></span>
+    <span class="mid"><span id="progress-label"></span><span class="msg" id="msg"></span></span>
     <button type="button" class="primary" id="next">Next</button>
   </div>
   <footer class="foot" id="foot"></footer>
@@ -134,7 +147,7 @@
   // Content: all texts come from content.js (CONTENT) and the filled example
   // from example.js (EXAMPLE). This file only renders them.
   // ------------------------------------------------------------------
-  const INTRO = CONTENT.intro, ABOUT = CONTENT.about, GLOSSARY_PAGE = CONTENT.glossaryPage, A1 = CONTENT.A1, QUESTIONS_A = CONTENT.questions, VALIDITY = CONTENT.validity,
+  const INTRO = CONTENT.intro, ABOUT = CONTENT.about, GLOSSARY_PAGE = CONTENT.glossaryPage, ABOUT_PAGE = CONTENT.aboutPage, FOOTER = CONTENT.footer, A1 = CONTENT.A1, QUESTIONS_A = CONTENT.questions, VALIDITY = CONTENT.validity,
         THREATS = CONTENT.threats, SV_PAGE = CONTENT.statistical, OTHER = CONTENT.other, SUMMARY = CONTENT.summary,
         GLOSSARY = CONTENT.glossary, TERM_PATTERNS = CONTENT.terms;
   const QUESTIONS = Object.keys(QUESTIONS_A); // the Yes/No questions on the strategies (A2 ... A8); A1 comes first, SV and OT last
@@ -210,7 +223,7 @@
   }
   function pageHead(id, title) {
     const n = ORDER.indexOf(id) + 1;
-    return '<p class="kicker">Page ' + n + ' of ' + ORDER.length + '</p><h2>' + n + '. ' + esc(title) + '</h2>';
+    return '<h2>' + n + '. ' + esc(title) + '</h2>'; // the page counter is in the bottom bar
   }
   // Guidelines: plain texts, or { text, defines } for a text that defines a term (not underlined there).
   function guide(items) { return '<ul class="guide">' + items.map((g) => '<li>' + (g.text ? T(g.text, g.defines) : T(g)) + '</li>').join('') + '</ul>'; }
@@ -254,12 +267,19 @@
     return '<div class="threat"><h3>' + (i + 1) + '. ' + esc(v.name) + '</h3>' + textarea('note:A8-' + type, v.question, 2) + '</div>';
   }
 
+  // The links to the filled example and to the all-Yes run are for working on
+  // the checklist: shown when the page is opened as a file or from localhost,
+  // or with ?debug. The published site does not show them (?example and ?yes
+  // still work there).
+  const DEBUG = /[?&]debug\b/.test(window.location.search) ||
+    ['', 'localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
   function screenIntro() {
     return '<h1>' + esc(INTRO.title) + '</h1>' +
       '<p>' + marks(esc(INTRO.lead)) + '</p>' +
       '<ul>' + INTRO.bullets.map((b) => '<li>' + marks(b) + '</li>').join('') + '</ul>' +
-      '<p class="muted"><button type="button" class="link" id="load-example">' + esc(INTRO.exampleLink) + '</button> ' + esc(INTRO.exampleNote) + '</p>' +
-      '<p class="muted"><button type="button" class="link" id="load-yes">' + esc(INTRO.allYesLink) + '</button> ' + esc(INTRO.allYesNote) + '</p>';
+      (DEBUG ?
+        '<p class="muted"><button type="button" class="link" id="load-example">' + esc(INTRO.exampleLink) + '</button> ' + esc(INTRO.exampleNote) + '</p>' +
+        '<p class="muted"><button type="button" class="link" id="load-yes">' + esc(INTRO.allYesLink) + '</button> ' + esc(INTRO.allYesNote) + '</p>' : '');
   }
   // The glossary page (opened in its own tab with ?glossary): all terms in
   // alphabetical order with their tooltip text, as plain text.
@@ -268,6 +288,21 @@
     const keys = Object.keys(GLOSSARY).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
     return '<h2>' + esc(GLOSSARY_PAGE.title) + '</h2><dl class="glossary">' +
       keys.map((k) => '<dt>' + esc(cap(k)) + '</dt><dd>' + esc(GLOSSARY[k]) + '</dd>').join('') + '</dl>';
+  }
+  // The paper title, linked when a URL is given.
+  function paperTitle() {
+    const t = '<i>' + esc(FOOTER.paperTitle) + '</i>';
+    return FOOTER.paperUrl ? '<a href="' + esc(FOOTER.paperUrl) + '" target="_blank" rel="noopener">' + t + '</a>' : t;
+  }
+  // The about page (opened in its own tab with ?about): the paper, its
+  // authors, where the answers go, and the source.
+  function screenAboutPage() {
+    const p = ABOUT_PAGE;
+    return '<div class="aboutpage"><h2>' + esc(p.title) + '</h2>' +
+      '<p>' + esc(p.paper) + ' ' + paperTitle() + ' (' + esc(FOOTER.venue) + ').</p>' +
+      '<p>' + esc(p.authorsLead) + '</p><ul>' + p.authors.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>' +
+      p.paragraphs.map((t) => '<p>' + esc(t) + '</p>').join('') +
+      '<p><a href="' + esc(p.sourceUrl) + '" target="_blank" rel="noopener">' + esc(p.sourceText) + '</a></p></div>';
   }
   // The overview after Start: what this checklist is about.
   // Sections are headings of one level; the subsections of a section (the
@@ -372,7 +407,12 @@
     if (val('OT') === 'Yes') L.push(OTHER.ifYes + ' ' + ans(val('OT-which')));
     return L.join('\n');
   }
-  function msg(text) { const el = $('#msg'); el.textContent = text; setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 3000); }
+  // A message in the bottom bar replaces the page counter for three seconds.
+  function msg(text) {
+    const el = $('#msg'), label = $('#progress-label');
+    el.textContent = text; label.hidden = !!text;
+    setTimeout(() => { if (el.textContent === text) { el.textContent = ''; label.hidden = false; } }, 3000);
+  }
 
   // ------------------------------------------------------------------
   // Rendering and navigation
@@ -400,14 +440,20 @@
     $('#back').disabled = (i === 0);
     $('#next').hidden = (step.id === 'summary'); // the summary is the last page
     $('#next').textContent = step.id === 'intro' ? 'Start' : (i === list.length - 2 ? 'Summary' : 'Next');
-    if (!(opts && opts.keepScroll)) window.scrollTo(0, 0);
+    if (!(opts && opts.keepScroll)) toTop();
     save();
   }
   function go(delta) {
     const list = steps();
     const i = currentIndex(list);
     state.step = list[Math.max(0, Math.min(list.length - 1, i + delta))].id;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); // closes the keyboard on phones before the page changes
     render();
+  }
+  // Phones restore the scroll position after the keyboard closes, so scroll again on the next frames.
+  function toTop() {
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => { window.scrollTo(0, 0); setTimeout(() => window.scrollTo(0, 0), 60); });
   }
   function goTo(id) { state.step = id; render(); }
 
@@ -478,19 +524,15 @@
   document.addEventListener('focusout', (ev) => { const t = ev.target.closest && ev.target.closest('.term'); if (t) hideTip(); });
   document.addEventListener('click', (ev) => { const t = ev.target.closest && ev.target.closest('.term'); if (t) { if (tip.hidden) showTip(t); else hideTip(); } else if (!tip.hidden) hideTip(); });
 
-  // The small print at the bottom of every page: the paper and its authors (CONTENT.footer).
-  (function renderFooter() {
-    const f = CONTENT.footer;
-    if (!f) return;
-    const title = f.paperUrl ? '<a href="' + esc(f.paperUrl) + '" target="_blank" rel="noopener">' + esc(f.paperTitle) + '</a>' : esc(f.paperTitle);
-    const source = f.sourceUrl ? ' <a href="' + esc(f.sourceUrl) + '" target="_blank" rel="noopener">' + esc(f.sourceText) + '</a>.' : '';
-    $('#foot').innerHTML = esc(f.text) + ' <i>' + title + '</i> (' + esc(f.venue) + ') ' + esc(f.by) + ' ' + esc(f.authors) + '.' + source;
-  })();
+  // The one line at the bottom of every page: the paper (CONTENT.footer); the rest is on the about page.
+  $('#foot').innerHTML = esc(FOOTER.text) + ' ' + paperTitle() + ' (' + esc(FOOTER.venue) + ').';
 
-  // ?glossary: the glossary alone, in its own tab; it does not touch the saved answers.
-  if (/[?&]glossary\b/.test(window.location.search)) {
-    document.title = GLOSSARY_PAGE.title + ' · ' + document.title;
-    $('#screen').innerHTML = screenGlossary();
+  // ?glossary and ?about: a single page in its own tab; neither touches the saved answers.
+  const single = /[?&]glossary\b/.test(window.location.search) ? 'glossary' : /[?&]about\b/.test(window.location.search) ? 'about' : '';
+  if (single) {
+    const page = single === 'glossary' ? GLOSSARY_PAGE : ABOUT_PAGE;
+    document.title = page.title + ' · ' + document.title;
+    $('#screen').innerHTML = single === 'glossary' ? screenGlossary() : screenAboutPage();
     $('.nav').hidden = true;
     $('.top .right').hidden = true;
     $('.bar').hidden = true;

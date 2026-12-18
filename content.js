@@ -39,17 +39,33 @@ const CONTENT = {
     allYesNote: `and click through the pages to inspect all texts.`
   },
 
-  // ---- The small print at the bottom of every page --------------------------
-  // Rendered as: "<text> <paperTitle> (<venue>) <by> <authors>. <sourceText>."
-  // paperUrl empty: the title is shown without a link.
+  // ---- The one line at the bottom of every page -----------------------------
+  // Rendered as: "<text> <paperTitle> (<venue>)." The title links to paperUrl;
+  // leave paperUrl empty to show it without a link. The about page uses the
+  // same title, URL, and venue.
   footer: {
     text: `This checklist accompanies the paper`,
     paperTitle: `A Framework and Checklist for Validity Threats in Foundation Model Research`,
     paperUrl: ``,
-    venue: `ICLR 2027`,
-    by: `by`,
-    authors: `Gunnar König, Martin Pawelczyk, Ulrike von Luxburg, and Sebastian Bordt`,
-    sourceText: `Source on GitHub`,
+    venue: `ICLR 2027`
+  },
+
+  // ---- The about page (the "About" link in the header, ?about) -------------
+  aboutPage: {
+    title: `About this checklist`,
+    paper: `This checklist comes from the paper`,
+    authorsLead: `The paper and the checklist are by`,
+    authors: [
+      `Gunnar König, University of Tübingen and Tübingen AI Center`,
+      `Martin Pawelczyk, University of Vienna`,
+      `Ulrike von Luxburg, University of Tübingen and Tübingen AI Center`,
+      `Sebastian Bordt, University of Tübingen and Tübingen AI Center`
+    ],
+    paragraphs: [
+      `The questions, descriptions, examples, and validity threats on these pages are taken from the paper. The glossary explains the terms used.`,
+      `Your answers stay in your browser: nothing is sent anywhere. The summary at the end can be exported as Markdown, for example to include it in a paper or a review.`
+    ],
+    sourceText: `Source code and suggestions on GitHub`,
     sourceUrl: `https://github.com/fmr-checklist/fmr-checklist.github.io`
   },
 

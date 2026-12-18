@@ -529,8 +529,7 @@
     document.title = page.title + ' · ' + document.title;
     $('#screen').innerHTML = single === 'glossary' ? screenGlossary() : screenAboutPage();
     $('.nav').hidden = true;
-    $('.top .right').hidden = true;
-    $('.bar').hidden = true;
+    $('.top .right').hidden = true; // the bar stays, empty: the same line and spacing under the header as on every other page
     return;
   }
   const wantExample = /[?&]example\b/.test(window.location.search);

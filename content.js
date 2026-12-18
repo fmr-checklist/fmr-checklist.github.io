@@ -31,7 +31,7 @@ const CONTENT = {
       `The questions are about different approximation strategies and their implicit assumptions.`,
       `There is also a general question about statistical methodology.`,
       `When the checklist is completed, an overview is generated and the results can be exported.`,
-      `Disclaimer: Completing this checklist does not guarantee that a research result is valid.`
+      `Disclaimer: Completing this checklist does not guarantee the validity of research results.`
     ],
     exampleLink: `Load a filled example`,
     exampleNote: `(the case study of Ruan et al., 2024, from the paper). This replaces your answers.`,

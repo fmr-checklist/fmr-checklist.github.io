@@ -39,21 +39,14 @@ const CONTENT = {
     allYesNote: `and click through the pages to inspect all texts.`
   },
 
-  // ---- The one line at the bottom of every page -----------------------------
-  // Rendered as: "<text> <paperTitle> (<venue>)." The title links to paperUrl;
-  // leave paperUrl empty to show it without a link. The about page uses the
-  // same title, URL, and venue.
-  footer: {
-    text: `This checklist accompanies the paper`,
-    paperTitle: `A Framework and Checklist for Validity Threats in Foundation Model Research`,
-    paperUrl: ``,
-    venue: `ICLR 2027`
-  },
-
   // ---- The about page (the "About" link in the header, ?about) -------------
+  // The paper title links to paperUrl; leave paperUrl empty to show it without a link.
   aboutPage: {
     title: `About this checklist`,
     paper: `This checklist comes from the paper`,
+    paperTitle: `A Framework and Checklist for Validity Threats in Foundation Model Research`,
+    paperUrl: ``,
+    venue: `ICLR 2027`,
     authorsLead: `The paper and the checklist are by`,
     authors: [
       `Gunnar König, University of Tübingen and Tübingen AI Center`,

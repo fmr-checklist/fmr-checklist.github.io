@@ -74,9 +74,6 @@
   /* The bar ends at the window edge on every page: no padding below it in the page, its own padding inside. */
   .nav { position: sticky; bottom: 0; z-index: 5; background: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 12px;
          margin: 28px -16px 0; padding: 12px 16px 20px; border-top: 1px solid var(--line); }
-  /* The small print below the navigation: the paper and its authors. */
-  .foot { font-size: .85rem; line-height: 1.45; color: var(--muted); padding: 14px 0 22px; }
-  .foot a { color: inherit; }
   /* The about page (?about): paragraphs, then the authors as a list. */
   .aboutpage p { margin: 12px 0; }
   .aboutpage ul { margin: 6px 0 12px; padding-left: 22px; }
@@ -133,12 +130,13 @@
     <span class="mid"><span id="progress-label"></span><span class="msg" id="msg"></span></span>
     <button type="button" class="primary" id="next">Next</button>
   </div>
-  <footer class="foot" id="foot"></footer>
 </div>
 <div id="tip" role="tooltip" hidden></div>
 
-<script src="content.js"></script>
-<script src="example.js"></script>
+<!-- The ?v= number: raise it when content.js or example.js change, so that
+     browsers do not pair a new page with a cached old copy of the texts. -->
+<script src="content.js?v=2"></script>
+<script src="example.js?v=2"></script>
 <script>
 (function () {
   'use strict';
@@ -147,7 +145,7 @@
   // Content: all texts come from content.js (CONTENT) and the filled example
   // from example.js (EXAMPLE). This file only renders them.
   // ------------------------------------------------------------------
-  const INTRO = CONTENT.intro, ABOUT = CONTENT.about, GLOSSARY_PAGE = CONTENT.glossaryPage, ABOUT_PAGE = CONTENT.aboutPage, FOOTER = CONTENT.footer, A1 = CONTENT.A1, QUESTIONS_A = CONTENT.questions, VALIDITY = CONTENT.validity,
+  const INTRO = CONTENT.intro, ABOUT = CONTENT.about, GLOSSARY_PAGE = CONTENT.glossaryPage, ABOUT_PAGE = CONTENT.aboutPage, A1 = CONTENT.A1, QUESTIONS_A = CONTENT.questions, VALIDITY = CONTENT.validity,
         THREATS = CONTENT.threats, SV_PAGE = CONTENT.statistical, OTHER = CONTENT.other, SUMMARY = CONTENT.summary,
         GLOSSARY = CONTENT.glossary, TERM_PATTERNS = CONTENT.terms;
   const QUESTIONS = Object.keys(QUESTIONS_A); // the Yes/No questions on the strategies (A2 ... A8); A1 comes first, SV and OT last
@@ -291,15 +289,15 @@
   }
   // The paper title, linked when a URL is given.
   function paperTitle() {
-    const t = '<i>' + esc(FOOTER.paperTitle) + '</i>';
-    return FOOTER.paperUrl ? '<a href="' + esc(FOOTER.paperUrl) + '" target="_blank" rel="noopener">' + t + '</a>' : t;
+    const t = '<i>' + esc(ABOUT_PAGE.paperTitle) + '</i>';
+    return ABOUT_PAGE.paperUrl ? '<a href="' + esc(ABOUT_PAGE.paperUrl) + '" target="_blank" rel="noopener">' + t + '</a>' : t;
   }
   // The about page (opened in its own tab with ?about): the paper, its
   // authors, where the answers go, and the source.
   function screenAboutPage() {
     const p = ABOUT_PAGE;
     return '<div class="aboutpage"><h2>' + esc(p.title) + '</h2>' +
-      '<p>' + esc(p.paper) + ' ' + paperTitle() + ' (' + esc(FOOTER.venue) + ').</p>' +
+      '<p>' + esc(p.paper) + ' ' + paperTitle() + ' (' + esc(p.venue) + ').</p>' +
       '<p>' + esc(p.authorsLead) + '</p><ul>' + p.authors.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul>' +
       p.paragraphs.map((t) => '<p>' + esc(t) + '</p>').join('') +
       '<p><a href="' + esc(p.sourceUrl) + '" target="_blank" rel="noopener">' + esc(p.sourceText) + '</a></p></div>';
@@ -523,9 +521,6 @@
   document.addEventListener('focusin', (ev) => { const t = ev.target.closest && ev.target.closest('.term'); if (t) showTip(t); });
   document.addEventListener('focusout', (ev) => { const t = ev.target.closest && ev.target.closest('.term'); if (t) hideTip(); });
   document.addEventListener('click', (ev) => { const t = ev.target.closest && ev.target.closest('.term'); if (t) { if (tip.hidden) showTip(t); else hideTip(); } else if (!tip.hidden) hideTip(); });
-
-  // The one line at the bottom of every page: the paper (CONTENT.footer); the rest is on the about page.
-  $('#foot').innerHTML = esc(FOOTER.text) + ' ' + paperTitle() + ' (' + esc(FOOTER.venue) + ').';
 
   // ?glossary and ?about: a single page in its own tab; neither touches the saved answers.
   const single = /[?&]glossary\b/.test(window.location.search) ? 'glossary' : /[?&]about\b/.test(window.location.search) ? 'about' : '';

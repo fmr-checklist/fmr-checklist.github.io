@@ -55,7 +55,7 @@ const CONTENT = {
       `Sebastian Bordt, University of Tübingen and Tübingen AI Center`
     ],
     paragraphs: [
-      `Privacy: Your answers stay in your browser and are never sent anywhere. We do not collect any data.`
+      `Privacy: We do not collect any data.`
     ],
     sourceText: `Source code and suggestions on GitHub`,
     sourceUrl: `https://github.com/fmr-checklist/fmr-checklist.github.io`

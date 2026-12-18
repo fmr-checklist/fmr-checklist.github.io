@@ -374,7 +374,7 @@
     if (val('OT') === 'Yes') box += qa('OT', 0, '', '', OTHER.ifYes, answer(val('OT-which')));
     box += '</div></div>';
     return '<p class="kicker">Summary</p>' + box +
-      '<div class="toolbar"><button type="button" class="primary" id="copy-md">Copy as Markdown</button></div>';
+      '<div class="toolbar"><button type="button" class="primary" id="download-md">Download as Markdown</button><button type="button" id="copy-md">Copy as Markdown</button></div>';
   }
 
   // ------------------------------------------------------------------
@@ -476,8 +476,18 @@
     if (el.dataset.go) { goTo(el.dataset.go); return; }
     if (el.id === 'load-example') { loadExample(); return; }
     if (el.id === 'load-yes') { loadAllYes(); return; }
+    if (el.id === 'download-md') { downloadMarkdown(); return; }
     if (el.id === 'copy-md') { try { await navigator.clipboard.writeText(markdown()); msg('Copied to the clipboard.'); } catch (e) { msg('Clipboard unavailable; copy the text from the box.'); } }
   });
+  // Saves the summary as a Markdown file through a temporary link.
+  function downloadMarkdown() {
+    const blob = new Blob([markdown()], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'fmr-checklist.md';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
   // Clears all answers and starts again on the first page: "Start over" in the
   // header on every page, or, without a dialog, opening the page with ?reset.
   function resetAll(ask) {

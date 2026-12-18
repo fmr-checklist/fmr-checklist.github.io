@@ -39,6 +39,20 @@ const CONTENT = {
     allYesNote: `and click through the pages to inspect all texts.`
   },
 
+  // ---- The small print at the bottom of every page --------------------------
+  // Rendered as: "<text> <paperTitle> (<venue>) <by> <authors>. <sourceText>."
+  // paperUrl empty: the title is shown without a link.
+  footer: {
+    text: `This checklist accompanies the paper`,
+    paperTitle: `A Framework and Checklist for Validity Threats in Foundation Model Research`,
+    paperUrl: ``,
+    venue: `ICLR 2027`,
+    by: `by`,
+    authors: `Gunnar König, Martin Pawelczyk, Ulrike von Luxburg, and Sebastian Bordt`,
+    sourceText: `Source on GitHub`,
+    sourceUrl: `https://github.com/fmr-checklist/fmr-checklist.github.io`
+  },
+
   // ---- The overview page after Start: what this checklist is about ---------
   // Sentences from the paper (introduction, Section 2, the opening paragraphs
   // of Sections 3-5 and Appendix F), with a few connecting words. Each

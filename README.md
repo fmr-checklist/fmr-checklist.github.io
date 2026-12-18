@@ -1,7 +1,8 @@
 # A Checklist for Foundation Model Research
 
-Source of the checklist website: a checklist for authors and reviewers of
-foundation model research, filled in step by step.
+Source of the checklist website at <https://fmr-checklist.github.io/>: a
+checklist for authors and reviewers of foundation model research, filled in
+step by step.
 
 * Ten pages: the research question; the approximation strategies of the
   experiment, one Yes/No question each (proxy models, proxy treatments, proxy
@@ -18,14 +19,15 @@ foundation model research, filled in step by step.
 
 The questions, descriptions, examples, and threats are taken from the checklist
 appendix of the paper *A Framework and Checklist for Validity Threats in
-Foundation Model Research* (under review). Text shown in pink on the page, if
+Foundation Model Research* (ICLR 2027) by Gunnar König, Martin Pawelczyk,
+Ulrike von Luxburg, and Sebastian Bordt. Text shown in pink on the page, if
 any, was added while drafting and is not from the paper.
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `content.js` | **All texts of the checklist**: the questions, descriptions, and examples of the pages, the threats (one entry per bullet point of the paper's checklist, with its example and the question above the answer box), the texts of the summary, and the glossary shown on hover. Edit this file to change the wording; the page picks it up on reload. Every text stands between backticks, so quotes need no escaping. |
+| `content.js` | **All texts of the checklist**: the questions, descriptions, and examples of the pages, the threats (one entry per bullet point of the paper's checklist, with its example and the question above the answer box), the texts of the summary, the glossary shown on hover, and the small print at the bottom (paper, authors, link to the source). Edit this file to change the wording; the page picks it up on reload. Every text stands between backticks, so quotes need no escaping. |
 | `example.js` | The filled example (the case study of Ruan et al., 2024), loaded by the link on the first page or by opening the page with `?example`. |
 | `index.html` | The page: layout, navigation, the hover glossary, the summary, and the export. It contains no checklist text. |
 | `checklist.md` | The checklist as plain Markdown, in the form of the paper's appendix (Part A, Part B, other threats). |

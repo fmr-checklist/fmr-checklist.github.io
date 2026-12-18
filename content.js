@@ -55,8 +55,7 @@ const CONTENT = {
       `Sebastian Bordt, University of Tübingen and Tübingen AI Center`
     ],
     paragraphs: [
-      `The questions, descriptions, examples, and validity threats on these pages are taken from the paper. The glossary explains the terms used.`,
-      `Your answers stay in your browser: nothing is sent anywhere. The summary at the end can be exported as Markdown, for example to include it in a paper or a review.`
+      `Privacy: Your answers stay in your browser and are never sent anywhere. We do not collect any data.`
     ],
     sourceText: `Source code and suggestions on GitHub`,
     sourceUrl: `https://github.com/fmr-checklist/fmr-checklist.github.io`
